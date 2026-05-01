@@ -152,7 +152,7 @@ export const auth = betterAuth({
 
     advanced: {
         // disableCSRFCheck: true,
-        useSecureCookies : false,
+        useSecureCookies : envVars.NODE_ENV === "production",
         cookies:{
             state:{
                 attributes:{

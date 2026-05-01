@@ -4,7 +4,10 @@ import { seedSuperAdmin } from "./app/utils/seed";
 
 const bootstrap = async() => {
     try {
-        await seedSuperAdmin();
+        if (envVars.NODE_ENV !== "production") {
+            await seedSuperAdmin();
+        }
+
         app.listen(envVars.PORT, () => {
             console.log(`Server is running on http://localhost:${envVars.PORT}`);
         });
